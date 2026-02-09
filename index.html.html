@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Be My Valentine?</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .card {
+      background: white;
+      padding: 40px;
+      border-radius: 20px;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+      position: relative;
+      width: min(90vw, 420px);
+    }
+    h1 { margin-bottom: 10px; }
+
+    .buttons {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+      margin-top: 20px;
+      position: relative;
+      height: 60px;
+    }
+
+    button {
+      padding: 15px 30px;
+      font-size: 18px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+    #yesBtn {
+      background-color: #ff4d6d;
+      color: white;
+      position: relative;
+      z-index: 1;
+    }
+    #noBtn {
+      background-color: #999;
+      color: white;
+      position: absolute;
+      left: 60%;
+      top: 0;
+    }
+    .message {
+      margin-top: 20px;
+      font-size: 22px;
+      color: #ff4d6d;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Hey Beautiful,</h1>
+    <p style="font-size:18px; margin-top:0;">You make my days softer, my smiles wider, and my heart very sure about one thing…</p>
+    <p style="font-size:20px; font-weight:bold; margin-top:10px;">Will you be my Valentine?</p>
+
+    <div class="buttons" id="buttonArea">
+      <button id="yesBtn">Yes</button>
+      <button id="noBtn">No</button>
+    </div>
+
+    <p style="margin-top:15px; font-size:14px; color:#555;">PS: Stop trying to catch the No button… you don’t really have a choice 😌</p>
+    <div class="message" id="message">You just made me the happiest person right now ❤️</div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  <script>
+    const noBtn = document.getElementById('noBtn');
+    const yesBtn = document.getElementById('yesBtn');
+    const area = document.getElementById('buttonArea');
+
+    function moveNoButton() {
+      const btnRect = noBtn.getBoundingClientRect();
+      const maxX = area.clientWidth - btnRect.width;
+      const maxY = area.clientHeight - btnRect.height;
+
+      const x = Math.random() * Math.max(0, maxX);
+      const y = Math.random() * Math.max(0, maxY);
+
+      noBtn.style.left = x + 'px';
+      noBtn.style.top = y + 'px';
+    }
+
+    noBtn.addEventListener('mouseover', moveNoButton);
+    noBtn.addEventListener('click', moveNoButton);
+
+    yesBtn.addEventListener('click', () => {
+      if (typeof confetti === 'function') {
+        confetti({ particleCount: 180, spread: 80, origin: { y: 0.6 } });
+      }
+
+      setTimeout(() => {
+        document.body.innerHTML = `
+          <div style="height:100vh; display:flex; align-items:center; justify-content:center; background:linear-gradient(135deg,#ff9a9e,#fad0c4); font-family:Arial,Helvetica,sans-serif;">
+            <div style="background:white; padding:40px; border-radius:20px; text-align:center; max-width:420px; box-shadow:0 10px 30px rgba(0,0,0,0.2);">
+              <h1>Saturday Itinerary ❤️</h1>
+              <p style="font-size:18px;">All you need to know for now:</p>
+              <p style="font-size:20px; font-weight:bold;">Be dressed, glowing, and ready by <span style="color:#ff4d6d;">5:00 PM</span></p>
+              <p style="margin-top:15px;">I’ve got the rest covered 😉</p>
+              <p style="margin-top:25px; font-size:14px; color:#555;">No spoilers. Just trust me.</p>
+            </div>
+          </div>
+        `;
+      }, 900);
+    });
+
+    window.addEventListener('load', moveNoButton);
+  </script>
+</body>
+</html>
